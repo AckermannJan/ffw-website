@@ -22,27 +22,36 @@
         </div>
       </div>
       <!-- Start-Bild of the private WordPress page "startseite" -->
-      <div v-if="hero" class="ffw-img hero__img">
+      <router-link
+        v-if="hero"
+        to="/technik/feuerwehrhaus"
+        class="ffw-img hero__img"
+        title="3D-Rundgang durch das Feuerwehrhaus"
+      >
         <img :src="hero.image" :alt="hero.imageAlt" />
-      </div>
+      </router-link>
     </div>
   </section>
 
   <section class="ffw-wrap facts-wrap" aria-label="Zahlen">
     <ul class="facts">
       <li class="fact">
-        <span class="fact__value">{{ yearsInExistence }} Jahre</span>
-        <span class="fact__label">ehrenamtlich im Einsatz für Traisa</span>
+        <router-link to="/seite/verein" class="fact__link">
+          <span class="fact__value">{{ yearsInExistence }} Jahre</span>
+          <span class="fact__label">ehrenamtlich im Einsatz für Traisa</span>
+        </router-link>
       </li>
       <li v-if="alarmCountThisYear !== undefined" class="fact">
-        <span class="fact__value">{{ alarmCountThisYear }} Einsätze</span>
-        <span class="fact__label">bisher im Jahr {{ currentYear }}</span>
+        <router-link to="/einsatzabteilung/einsatze" class="fact__link">
+          <span class="fact__value">{{ alarmCountThisYear }} Einsätze</span>
+          <span class="fact__label">bisher im Jahr {{ currentYear }}</span>
+        </router-link>
       </li>
       <li class="fact">
-        <span class="fact__value">seit {{ wichtelwehrSince }}</span>
-        <span class="fact__label"
-          >Wichtelwehr – älteste Kinderfeuerwehr Deutschlands</span
-        >
+        <router-link to="/technik/feuerwehrhaus" class="fact__link">
+          <span class="fact__value">3D-Rundgang</span>
+          <span class="fact__label">Unser Feuerwehrhaus virtuell erkunden</span>
+        </router-link>
       </li>
     </ul>
   </section>
@@ -51,12 +60,11 @@
 <script>
 import { mapState } from "pinia";
 import { useSideBarStore } from "@/store/modules/sideBar";
-import { FOUNDED_YEAR, WICHTELWEHR_SINCE } from "@/utils/constants";
+import { FOUNDED_YEAR } from "@/utils/constants";
 
 export default {
   name: "HomeHero",
   data: () => ({
-    wichtelwehrSince: WICHTELWEHR_SINCE,
     currentYear: new Date().getFullYear(),
   }),
   computed: {
@@ -124,11 +132,26 @@ export default {
     margin-top: 28px;
   }
 
+  // Links to the Feuerwehrhaus page (3D-Rundgang).
   &__img {
+    display: block;
     aspect-ratio: 16 / 10;
     border-radius: var(--ffw-radius);
     border-bottom: 8px solid var(--ffw-red);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+
+    img {
+      transition: transform 0.3s ease;
+    }
+
+    &:hover img {
+      transform: scale(1.02);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ffw-red);
+      outline-offset: 4px;
+    }
   }
 }
 
@@ -152,8 +175,6 @@ export default {
 }
 
 .fact {
-  padding: 22px 28px;
-
   & + & {
     border-left: 2px dotted var(--ffw-red);
 
@@ -175,6 +196,25 @@ export default {
     display: block;
     font-size: 0.9375rem;
     color: var(--ffw-muted);
+  }
+
+  // Each tile is a link as a whole.
+  &__link {
+    display: block;
+    height: 100%;
+    padding: 22px 28px;
+    color: inherit;
+    text-decoration: none;
+    border-radius: var(--ffw-radius);
+
+    &:focus-visible {
+      outline: 2px solid var(--ffw-red);
+      outline-offset: -4px;
+    }
+  }
+
+  &__link:hover {
+    background: var(--ffw-surface);
   }
 }
 </style>
