@@ -13,8 +13,8 @@ export const ALARM_CATEGORIES = {
     icon: "mdi-alarm-bell",
   },
   4: {
-    label: "Sicherheitsdienst",
-    plural: "Sicherheitsdienste",
+    label: "Brandsicherheitsdienst",
+    plural: "Brandsicherheitsdienste",
     icon: "mdi-binoculars",
   },
 };
