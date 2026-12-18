@@ -13,7 +13,7 @@
         </p>
         <div class="hero__actions">
           <router-link to="/seite/verein" class="ffw-btn">
-            Mitglied werden
+            Passives Mitglied werden
             <v-icon size="18">mdi-arrow-right</v-icon>
           </router-link>
           <router-link to="/kindergruppen" class="ffw-btn ffw-btn--outline">
@@ -125,11 +125,24 @@ export default {
     color: var(--ffw-muted);
   }
 
+  // Both buttons share the row; when they wrap, each fills the full width
+  // instead of leaving two ragged buttons of different length.
   &__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 28px;
+
+    > a {
+      flex: 1 1 auto;
+      justify-content: center;
+
+      // Narrow desktop column: tighter buttons so they stay side by side.
+      @media (min-width: 961px) and (max-width: 1240px) {
+        padding: 0 16px;
+        font-size: 0.9375rem;
+      }
+    }
   }
 
   // Links to the Feuerwehrhaus page (3D-Rundgang).
