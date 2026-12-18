@@ -137,7 +137,6 @@ export default {
     display: block;
     aspect-ratio: 16 / 10;
     border-radius: var(--ffw-radius);
-    border-bottom: 8px solid var(--ffw-red);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
 
     img {
