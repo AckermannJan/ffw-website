@@ -180,6 +180,7 @@ export default {
   list-style: none;
   background: var(--ffw-panel);
   border-radius: var(--ffw-radius);
+  overflow: hidden; // clips the hover tint to the rounded corners
 
   @media (max-width: 640px) {
     grid-template-columns: minmax(0, 1fr);
@@ -217,7 +218,7 @@ export default {
     padding: 22px 28px;
     color: inherit;
     text-decoration: none;
-    border-radius: var(--ffw-radius);
+    transition: background-color 0.15s;
 
     &:focus-visible {
       outline: 2px solid var(--ffw-red);
@@ -225,8 +226,9 @@ export default {
     }
   }
 
+  // A light red tint that works on the light and the dark panel.
   &__link:hover {
-    background: var(--ffw-surface);
+    background: color-mix(in srgb, var(--ffw-red) 8%, transparent);
   }
 }
 </style>
