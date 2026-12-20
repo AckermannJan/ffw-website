@@ -23,10 +23,12 @@
     <transition name="fade">
       <app-footer v-if="!isLoading" />
     </transition>
+    <ChristmasSnow v-if="isChristmas && !isLoading" />
   </v-app>
 </template>
 
 <script>
+import { defineAsyncComponent } from "vue";
 import { mapState } from "pinia";
 import { useIndexStore } from "./store/modules/index";
 import { useHead } from "@unhead/vue";
@@ -34,6 +36,7 @@ import Header from "./components/partials/Header.vue";
 import Footer from "./components/partials/Footer.vue";
 import Sidebar from "./components/partials/Sidebar.vue";
 import SplashScreen from "./components/partials/SplashScreen.vue";
+import { useChristmas } from "@/composables/useChristmas";
 import { ORGANIZATION_LD, SITE_NAME } from "@/utils/seo";
 
 export default {
@@ -42,6 +45,10 @@ export default {
     SplashScreen,
     appHeader: Header,
     appFooter: Footer,
+    // Only loaded while the Christmas theme is on.
+    ChristmasSnow: defineAsyncComponent(
+      () => import("./components/christmas/ChristmasSnow.vue"),
+    ),
   },
   setup() {
     // Site-wide head; each page sets its own title, description, canonical
@@ -57,6 +64,9 @@ export default {
         },
       ],
     });
+
+    const { isChristmas } = useChristmas();
+    return { isChristmas };
   },
   computed: {
     ...mapState(useIndexStore, ["isLoading"]),

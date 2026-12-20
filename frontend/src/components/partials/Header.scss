@@ -153,6 +153,7 @@ $bp-phone: 640px;
   z-index: 10;
 
   &__bar {
+    position: relative;
     background: var(--ffw-nav);
     border-radius: var(--ffw-radius);
     box-shadow: 0 6px 18px rgba(80, 20, 18, 0.18);
@@ -211,6 +212,7 @@ $bp-phone: 640px;
     position: absolute;
     top: 100%;
     left: 0;
+    z-index: 1;
     min-width: 240px;
     margin: 0;
     padding: 6px;
@@ -268,6 +270,7 @@ $bp-phone: 640px;
   }
 
   &__mobile {
+    position: relative;
     margin: 8px 0 0;
     padding: 8px;
     list-style: none;
