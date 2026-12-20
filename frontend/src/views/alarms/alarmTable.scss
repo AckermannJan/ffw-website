@@ -1,5 +1,4 @@
 // Layout follows the Einsätze artboard in the design canvas.
-$bp-wide: 1120px;
 $bp-phone: 640px;
 
 .alarms {
@@ -79,13 +78,14 @@ $bp-phone: 640px;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 
-  @media (max-width: $bp-wide) {
+  // "Brandsicherheitsdienste" needs the room.
+  @media (max-width: 1240px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 .stat {
-  padding: 14px 16px;
+  padding: 14px 12px;
   background: var(--ffw-panel);
   border-radius: var(--ffw-radius);
 
