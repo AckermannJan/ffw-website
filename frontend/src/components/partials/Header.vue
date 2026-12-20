@@ -44,6 +44,18 @@
             Notruf 112
           </component>
           <button
+            v-if="christmasAvailable"
+            type="button"
+            class="icon-btn"
+            :aria-label="christmasLabel"
+            :title="christmasLabel"
+            @click="toggleChristmas"
+          >
+            <v-icon size="22">{{
+              isChristmas ? "mdi-snowflake" : "mdi-snowflake-off"
+            }}</v-icon>
+          </button>
+          <button
             type="button"
             class="icon-btn"
             :aria-label="schemeButton.label"
@@ -59,6 +71,7 @@
     <nav class="nav" aria-label="Hauptnavigation">
       <div class="ffw-wrap">
         <div class="nav__bar">
+          <FairyLights v-if="isChristmas" />
           <ul class="nav__list">
             <li>
               <router-link
@@ -144,7 +157,8 @@
 
 <script>
 import sketch from "@/assets/img/sketch.png";
-import { computed } from "vue";
+import { computed, defineAsyncComponent } from "vue";
+import { useChristmas } from "@/composables/useChristmas";
 import { useColorScheme } from "@/composables/useColorScheme";
 import { usePhoneCalls } from "@/composables/usePhoneCalls";
 import { FOUNDED_YEAR } from "@/utils/constants";
@@ -208,11 +222,35 @@ const NAV_ITEMS = [
 
 export default {
   name: "AppHeader",
+  components: {
+    // Only loaded while the Christmas theme is on.
+    FairyLights: defineAsyncComponent(
+      () => import("@/components/christmas/FairyLights.vue"),
+    ),
+  },
   setup() {
     const { preference, cycle } = useColorScheme();
     const schemeButton = computed(() => SCHEME_BUTTONS[preference.value]);
     const { canCall } = usePhoneCalls();
-    return { schemeButton, cycle, canCall };
+    const {
+      isAvailable: christmasAvailable,
+      isChristmas,
+      toggleChristmas,
+    } = useChristmas();
+    const christmasLabel = computed(() =>
+      isChristmas.value
+        ? "Schnee und Lichterkette ausschalten"
+        : "Schnee und Lichterkette einschalten",
+    );
+    return {
+      schemeButton,
+      cycle,
+      canCall,
+      christmasAvailable,
+      christmasLabel,
+      isChristmas,
+      toggleChristmas,
+    };
   },
   data: () => ({
     menuOpen: false,
