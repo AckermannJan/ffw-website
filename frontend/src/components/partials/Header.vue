@@ -44,15 +44,15 @@
             Notruf 112
           </component>
           <button
-            v-if="christmasAvailable"
+            v-if="canToggleFireworks"
             type="button"
             class="icon-btn"
-            :aria-label="christmasLabel"
-            :title="christmasLabel"
-            @click="toggleChristmas"
+            :aria-label="fireworksLabel"
+            :title="fireworksLabel"
+            @click="toggleFireworks"
           >
             <v-icon size="22">{{
-              isChristmas ? "mdi-snowflake" : "mdi-snowflake-off"
+              hasFireworks ? "mdi-firework" : "mdi-firework-off"
             }}</v-icon>
           </button>
           <button
@@ -71,7 +71,6 @@
     <nav class="nav" aria-label="Hauptnavigation">
       <div class="ffw-wrap">
         <div class="nav__bar">
-          <FairyLights v-if="isChristmas" />
           <ul class="nav__list">
             <li>
               <router-link
@@ -157,9 +156,9 @@
 
 <script>
 import sketch from "@/assets/img/sketch.png";
-import { computed, defineAsyncComponent } from "vue";
-import { useChristmas } from "@/composables/useChristmas";
+import { computed } from "vue";
 import { useColorScheme } from "@/composables/useColorScheme";
+import { useNewYear } from "@/composables/useNewYear";
 import { usePhoneCalls } from "@/composables/usePhoneCalls";
 import { FOUNDED_YEAR } from "@/utils/constants";
 
@@ -222,34 +221,22 @@ const NAV_ITEMS = [
 
 export default {
   name: "AppHeader",
-  components: {
-    // Only loaded while the Christmas theme is on.
-    FairyLights: defineAsyncComponent(
-      () => import("@/components/christmas/FairyLights.vue"),
-    ),
-  },
   setup() {
     const { preference, cycle } = useColorScheme();
     const schemeButton = computed(() => SCHEME_BUTTONS[preference.value]);
     const { canCall } = usePhoneCalls();
-    const {
-      isAvailable: christmasAvailable,
-      isChristmas,
-      toggleChristmas,
-    } = useChristmas();
-    const christmasLabel = computed(() =>
-      isChristmas.value
-        ? "Schnee und Lichterkette ausschalten"
-        : "Schnee und Lichterkette einschalten",
+    const { canToggleFireworks, hasFireworks, toggleFireworks } = useNewYear();
+    const fireworksLabel = computed(() =>
+      hasFireworks.value ? "Feuerwerk ausschalten" : "Feuerwerk einschalten",
     );
     return {
       schemeButton,
       cycle,
       canCall,
-      christmasAvailable,
-      christmasLabel,
-      isChristmas,
-      toggleChristmas,
+      canToggleFireworks,
+      fireworksLabel,
+      hasFireworks,
+      toggleFireworks,
     };
   },
   data: () => ({

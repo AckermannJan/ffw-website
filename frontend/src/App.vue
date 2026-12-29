@@ -23,7 +23,7 @@
     <transition name="fade">
       <app-footer v-if="!isLoading" />
     </transition>
-    <ChristmasSnow v-if="isChristmas && !isLoading" />
+    <NewYearFireworks v-if="hasFireworks && !isLoading" />
   </v-app>
 </template>
 
@@ -36,7 +36,7 @@ import Header from "./components/partials/Header.vue";
 import Footer from "./components/partials/Footer.vue";
 import Sidebar from "./components/partials/Sidebar.vue";
 import SplashScreen from "./components/partials/SplashScreen.vue";
-import { useChristmas } from "@/composables/useChristmas";
+import { useNewYear } from "@/composables/useNewYear";
 import { ORGANIZATION_LD, SITE_NAME } from "@/utils/seo";
 
 export default {
@@ -45,9 +45,9 @@ export default {
     SplashScreen,
     appHeader: Header,
     appFooter: Footer,
-    // Only loaded while the Christmas theme is on.
-    ChristmasSnow: defineAsyncComponent(
-      () => import("./components/christmas/ChristmasSnow.vue"),
+    // Only loaded while the New Year theme is on.
+    NewYearFireworks: defineAsyncComponent(
+      () => import("./components/newyear/NewYearFireworks.vue"),
     ),
   },
   setup() {
@@ -65,8 +65,8 @@ export default {
       ],
     });
 
-    const { isChristmas } = useChristmas();
-    return { isChristmas };
+    const { hasFireworks } = useNewYear();
+    return { hasFireworks };
   },
   computed: {
     ...mapState(useIndexStore, ["isLoading"]),
