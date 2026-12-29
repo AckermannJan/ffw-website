@@ -31,13 +31,9 @@ const enabled = ref(readEnabled());
 
 export function useNewYear() {
   const route = useRoute();
-  // Never on the page of a single alarm: accidents and fireworks do not go
-  // together.
+  // Only on the home page.
   const canToggleFireworks = computed(
-    () =>
-      inSeason &&
-      canAnimate &&
-      !route.path.startsWith("/einsatzabteilung/einsatze/"),
+    () => inSeason && canAnimate && route.path === "/",
   );
   const hasFireworks = computed(
     () => canToggleFireworks.value && enabled.value,
